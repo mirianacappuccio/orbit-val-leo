@@ -1,0 +1,192 @@
+%General Mission Analysis Tool(GMAT) Script
+%Created: 2026-12-18 17:03:14
+
+
+%----------------------------------------
+%---------- Spacecraft
+%----------------------------------------
+
+Create Spacecraft SatLEO;
+SatLEO.DateFormat = UTCGregorian;
+SatLEO.Epoch = '01 Jan 2026 12:00:00.000';
+SatLEO.CoordinateSystem = EarthMJ2000Eq;
+SatLEO.DisplayStateType = Keplerian;
+SatLEO.SMA = 6878.136999999997;
+SatLEO.ECC = 0.0009999999999996442;
+SatLEO.INC = 51.6;
+SatLEO.RAAN = 0;
+SatLEO.AOP = 0;
+SatLEO.TA = 0;
+SatLEO.DryMass = 850;
+SatLEO.Cd = 2.2;
+SatLEO.Cr = 1.8;
+SatLEO.DragArea = 15;
+SatLEO.SRPArea = 1;
+SatLEO.SPADDragScaleFactor = 1;
+SatLEO.SPADSRPScaleFactor = 1;
+SatLEO.AtmosDensityScaleFactor = 1;
+SatLEO.ExtendedMassPropertiesModel = 'None';
+SatLEO.NAIFId = -10000001;
+SatLEO.NAIFIdReferenceFrame = -9000001;
+SatLEO.OrbitColor = Red;
+SatLEO.TargetColor = Teal;
+SatLEO.OrbitErrorCovariance = [ 1e+70 0 0 0 0 0 ; 0 1e+70 0 0 0 0 ; 0 0 1e+70 0 0 0 ; 0 0 0 1e+70 0 0 ; 0 0 0 0 1e+70 0 ; 0 0 0 0 0 1e+70 ];
+SatLEO.CdSigma = 1e+70;
+SatLEO.CrSigma = 1e+70;
+SatLEO.Id = 'SatId';
+SatLEO.Attitude = CoordinateSystemFixed;
+SatLEO.SPADSRPInterpolationMethod = Bilinear;
+SatLEO.SPADSRPScaleFactorSigma = 1e+70;
+SatLEO.SPADDragInterpolationMethod = Bilinear;
+SatLEO.SPADDragScaleFactorSigma = 1e+70;
+SatLEO.AtmosDensityScaleFactorSigma = 1e+70;
+SatLEO.ModelFile = 'aura.3ds';
+SatLEO.ModelOffsetX = 0;
+SatLEO.ModelOffsetY = 0;
+SatLEO.ModelOffsetZ = 0;
+SatLEO.ModelRotationX = 0;
+SatLEO.ModelRotationY = 0;
+SatLEO.ModelRotationZ = 0;
+SatLEO.ModelScale = 1;
+SatLEO.AttitudeDisplayStateType = 'Quaternion';
+SatLEO.AttitudeRateDisplayStateType = 'AngularVelocity';
+SatLEO.AttitudeCoordinateSystem = EarthMJ2000Eq;
+SatLEO.EulerAngleSequence = '321';
+
+%----------------------------------------
+%---------- ForceModels
+%----------------------------------------
+
+Create ForceModel Prop_TwoBody_ForceModel;
+Prop_TwoBody_ForceModel.CentralBody = Earth;
+Prop_TwoBody_ForceModel.PrimaryBodies = {Earth};
+Prop_TwoBody_ForceModel.Drag = None;
+Prop_TwoBody_ForceModel.SRP = Off;
+Prop_TwoBody_ForceModel.RelativisticCorrection = Off;
+Prop_TwoBody_ForceModel.ErrorControl = RSSStep;
+Prop_TwoBody_ForceModel.GravityField.Earth.Degree = 0;
+Prop_TwoBody_ForceModel.GravityField.Earth.Order = 0;
+Prop_TwoBody_ForceModel.GravityField.Earth.StmLimit = 100;
+Prop_TwoBody_ForceModel.GravityField.Earth.PotentialFile = 'JGM2.cof';
+Prop_TwoBody_ForceModel.GravityField.Earth.TideModel = 'None';
+
+%----------------------------------------
+%---------- Propagators
+%----------------------------------------
+
+Create Propagator Prop_TwoBody;
+Prop_TwoBody.FM = Prop_TwoBody_ForceModel;
+Prop_TwoBody.Type = RungeKutta89;
+Prop_TwoBody.InitialStepSize = 60;
+Prop_TwoBody.Accuracy = 1e-12;
+Prop_TwoBody.MinStep = 0.001;
+Prop_TwoBody.MaxStep = 60;
+Prop_TwoBody.MaxStepAttempts = 50;
+Prop_TwoBody.StopIfAccuracyIsViolated = true;
+
+%----------------------------------------
+%---------- Subscribers
+%----------------------------------------
+
+Create OpenFramesInterface DefaultOrbitView;
+DefaultOrbitView.SolverIterations = Current;
+DefaultOrbitView.UpperLeft = [ 0.1805555555555556 0.1888888888888889 ];
+DefaultOrbitView.Size = [ 0.3770833333333333 0.3288888888888889 ];
+DefaultOrbitView.RelativeZOrder = 135;
+DefaultOrbitView.Maximized = false;
+DefaultOrbitView.Add = {SatLEO, Earth};
+DefaultOrbitView.View = {DefaultOrbitView_View};
+DefaultOrbitView.CoordinateSystem = EarthMJ2000Eq;
+DefaultOrbitView.DrawObject = [ true true ];
+DefaultOrbitView.DrawTrajectory = [ true true ];
+DefaultOrbitView.DrawAxes = [ false false ];
+DefaultOrbitView.DrawXYPlane = [ false false ];
+DefaultOrbitView.DrawLabel = [ true true ];
+DefaultOrbitView.DrawUsePropLabel = [ false false ];
+DefaultOrbitView.DrawCenterPoint = [ true true ];
+DefaultOrbitView.DrawEndPoints = [ true true ];
+DefaultOrbitView.DrawVelocity = [ false false ];
+DefaultOrbitView.DrawGrid = [ false false ];
+DefaultOrbitView.DrawLineWidth = [ 2 2 ];
+DefaultOrbitView.DrawMarkerSize = [ 10 10 ];
+DefaultOrbitView.DrawFontSize = [ 20 20 ];
+DefaultOrbitView.Axes = On;
+DefaultOrbitView.AxesLength = 12756.2726;
+DefaultOrbitView.AxesLabels = On;
+DefaultOrbitView.FrameLabel = Off;
+DefaultOrbitView.XYPlane = On;
+DefaultOrbitView.EclipticPlane = Off;
+DefaultOrbitView.EnableStars = On;
+DefaultOrbitView.StarCatalog = 'inp_StarsHYGv3.txt';
+DefaultOrbitView.StarCount = 40000;
+DefaultOrbitView.MinStarMag = -2;
+DefaultOrbitView.MaxStarMag = 6;
+DefaultOrbitView.MinStarPixels = 1;
+DefaultOrbitView.MaxStarPixels = 10;
+DefaultOrbitView.MinStarDimRatio = 0.5;
+DefaultOrbitView.ShowPlot = true;
+DefaultOrbitView.ShowToolbar = true;
+DefaultOrbitView.SolverIterLastN = 0;
+DefaultOrbitView.ShowVR = false;
+DefaultOrbitView.PlaybackTimeScale = 3600;
+DefaultOrbitView.MultisampleAntiAliasing = On;
+DefaultOrbitView.MSAASamples = 2;
+DefaultOrbitView.DrawFontPosition = {'Top-Right', 'Top-Right'};
+
+Create GroundTrack DefaultGroundTrackPlot;
+DefaultGroundTrackPlot.SolverIterations = Current;
+DefaultGroundTrackPlot.UpperLeft = [ 0.1659722222222222 0.02222222222222222 ];
+DefaultGroundTrackPlot.Size = [ 0.4159722222222222 0.3877777777777778 ];
+DefaultGroundTrackPlot.RelativeZOrder = 137;
+DefaultGroundTrackPlot.Maximized = false;
+DefaultGroundTrackPlot.CentralBody = Earth;
+DefaultGroundTrackPlot.Add = {SatLEO};
+DefaultGroundTrackPlot.DataCollectFrequency = 1;
+DefaultGroundTrackPlot.UpdatePlotFrequency = 50;
+DefaultGroundTrackPlot.NumPointsToRedraw = 0;
+DefaultGroundTrackPlot.MaxPlotPoints = 20000;
+DefaultGroundTrackPlot.ShowPlot = true;
+
+Create ReportFile Report_TwoBody;
+Report_TwoBody.SolverIterations = Current;
+Report_TwoBody.UpperLeft = [ 0 0 ];
+Report_TwoBody.Size = [ 0 0 ];
+Report_TwoBody.RelativeZOrder = 0;
+Report_TwoBody.Maximized = false;
+Report_TwoBody.Filename = '/Users/mirianacappuccio/Desktop/progetti/orbit-val-leo/data/outputs/gmat_two_body.txt';
+Report_TwoBody.Precision = 16;
+Report_TwoBody.Add = {SatLEO.UTCGregorian, SatLEO.ElapsedSecs, SatLEO.EarthMJ2000Eq.X, SatLEO.EarthMJ2000Eq.Y, SatLEO.EarthMJ2000Eq.Z, SatLEO.EarthMJ2000Eq.VX, SatLEO.EarthMJ2000Eq.VY, SatLEO.EarthMJ2000Eq.VZ};
+Report_TwoBody.WriteHeaders = true;
+Report_TwoBody.LeftJustify = On;
+Report_TwoBody.ZeroFill = Off;
+Report_TwoBody.FixedWidth = true;
+Report_TwoBody.Delimiter = ' ';
+Report_TwoBody.ColumnWidth = 23;
+Report_TwoBody.WriteReport = true;
+Report_TwoBody.AppendToExistingFile = false;
+
+%----------------------------------------
+%---------- User Objects
+%----------------------------------------
+
+Create OpenFramesView DefaultOrbitView_View;
+DefaultOrbitView_View.ViewFrame = CoordinateSystem;
+DefaultOrbitView_View.ViewTrajectory = Off;
+DefaultOrbitView_View.InertialFrame = Off;
+DefaultOrbitView_View.SetDefaultLocation = On;
+DefaultOrbitView_View.DefaultEye = [ 30000 0 0 ];
+DefaultOrbitView_View.DefaultCenter = [ 0 0 0 ];
+DefaultOrbitView_View.DefaultUp = [ 0 0 1 ];
+DefaultOrbitView_View.SetCurrentLocation = On;
+DefaultOrbitView_View.CurrentEye = [ 30000 0 0 ];
+DefaultOrbitView_View.CurrentCenter = [ 0 0 0 ];
+DefaultOrbitView_View.CurrentUp = [ 0 0 1 ];
+DefaultOrbitView_View.FOVy = 45;
+
+
+%----------------------------------------
+%---------- Mission Sequence
+%----------------------------------------
+
+BeginMissionSequence;
+Propagate Prop_TwoBody(SatLEO) {SatLEO.ElapsedSecs = 86400};
