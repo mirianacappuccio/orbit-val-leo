@@ -221,3 +221,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+data/orekit-data.zip
+data/outputs/*.txt
+data/outputs/*.csv
+
+git add .
+git commit -m "chore: initial project structure"
+git push
+

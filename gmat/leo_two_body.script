@@ -1,5 +1,5 @@
 %General Mission Analysis Tool(GMAT) Script
-%Created: 2026-12-18 17:03:14
+%Created: 2026-12-18 17:18:02
 
 
 %----------------------------------------
@@ -92,7 +92,7 @@ Create OpenFramesInterface DefaultOrbitView;
 DefaultOrbitView.SolverIterations = Current;
 DefaultOrbitView.UpperLeft = [ 0.1805555555555556 0.1888888888888889 ];
 DefaultOrbitView.Size = [ 0.3770833333333333 0.3288888888888889 ];
-DefaultOrbitView.RelativeZOrder = 135;
+DefaultOrbitView.RelativeZOrder = 156;
 DefaultOrbitView.Maximized = false;
 DefaultOrbitView.Add = {SatLEO, Earth};
 DefaultOrbitView.View = {DefaultOrbitView_View};
@@ -135,9 +135,9 @@ DefaultOrbitView.DrawFontPosition = {'Top-Right', 'Top-Right'};
 
 Create GroundTrack DefaultGroundTrackPlot;
 DefaultGroundTrackPlot.SolverIterations = Current;
-DefaultGroundTrackPlot.UpperLeft = [ 0.1659722222222222 0.02222222222222222 ];
-DefaultGroundTrackPlot.Size = [ 0.4159722222222222 0.3877777777777778 ];
-DefaultGroundTrackPlot.RelativeZOrder = 137;
+DefaultGroundTrackPlot.UpperLeft = [ 0.4951388888888889 0.03111111111111111 ];
+DefaultGroundTrackPlot.Size = [ 0.4152777777777778 0.3866666666666667 ];
+DefaultGroundTrackPlot.RelativeZOrder = 160;
 DefaultGroundTrackPlot.Maximized = false;
 DefaultGroundTrackPlot.CentralBody = Earth;
 DefaultGroundTrackPlot.Add = {SatLEO};
@@ -177,10 +177,7 @@ DefaultOrbitView_View.SetDefaultLocation = On;
 DefaultOrbitView_View.DefaultEye = [ 30000 0 0 ];
 DefaultOrbitView_View.DefaultCenter = [ 0 0 0 ];
 DefaultOrbitView_View.DefaultUp = [ 0 0 1 ];
-DefaultOrbitView_View.SetCurrentLocation = On;
-DefaultOrbitView_View.CurrentEye = [ 30000 0 0 ];
-DefaultOrbitView_View.CurrentCenter = [ 0 0 0 ];
-DefaultOrbitView_View.CurrentUp = [ 0 0 1 ];
+DefaultOrbitView_View.SetCurrentLocation = Off;
 DefaultOrbitView_View.FOVy = 45;
 
 
